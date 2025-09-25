@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PakBagStore - Quality Bags for Every Need</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">Pak<span>BagStore</span></div>
+            
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home" data-route>Home</a></li>
+                    <li><a href="#products" data-route>Products</a></li>
+                    <li><a href="#categories" data-route>Categories</a></li>
+                    <li><a href="#payment" data-route>Payment</a></li>
+                    <li><a href="#about" data-route>About</a></li>
+                    <li><a href="#order" data-route>Order</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-icons">
+                <a href="#" title="Search"><i class="fas fa-search"></i></a>
+                <a href="#about" data-route title="Seller Contact"><i class="fas fa-user"></i></a>
+                <div class="cart-icon" title="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section (Home) -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Premium Bags for School, Work, and Travel</h1>
+            <p>Explore quality and style at PakBagStore. Free delivery on orders over Rs. 10,000.</p>
+            <a href="#products" data-route class="btn btn-primary">Shop Now</a>
+        </div>
+    </section>
+
+
+    <!-- Moving Product Loop -->
+    <section class="container" id="showcase">
+        <div class="section-title">
+            <h2>Trending Bags</h2>
+        </div>
+        <div class="carousel" id="bag-carousel">
+            <div class="carousel-track" id="bag-track">
+                <!-- Items inserted by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="container" id="about">
+        <div class="section-title">
+            <h2>About PakBagStore</h2>
+        </div>
+        <p class="about-text">
+            We are Pakistan's dedicated bag store offering a curated selection across school, college, university, laptop and travel categories. Our mission is to deliver durable, stylish, and affordable bags for every journey.
+        </p>
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>Seller Info</h3>
+                <p><i class="fas fa-phone"></i> +923107540084</p>
+                <p><i class="fas fa-envelope"></i> azambhai.edu.pk@gmail.com</p>
+            </div>
+            <div class="about-card">
+                <h3>Why Choose Us</h3>
+                <ul>
+                    <li>1-year warranty on select bags</li>
+                    <li>Cash on Delivery available</li>
+                    <li>Fast nationwide shipping</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="container" id="categories">
+        <div class="section-title">
+            <h2>Shop by Category</h2>
+        </div>
+        <div class="products-toolbar">
+            <div class="filters" id="category-buttons">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="School Bag">School Bag</button>
+                <button class="filter-btn" data-category="College Bag">College Bag</button>
+                <button class="filter-btn" data-category="University Bag">University Bag</button>
+                <button class="filter-btn" data-category="Laptop Bag">Laptop Bag</button>
+                <button class="filter-btn" data-category="Travel Bag">Travel Bag</button>
+            </div>
+            <input class="search-input" id="search-input" type="search" placeholder="Search bags...">
+        </div>
+        <div class="products-grid" id="category-products"></div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="container" id="products">
+        <div class="section-title">
+            <h2>Featured Bags</h2>
+        </div>
+        <div class="products-toolbar">
+            <div class="filters">
+                <select id="sort-select" class="search-input select">
+                    <option value="featured">Sort: Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="rating-desc">Rating: High to Low</option>
+                </select>
+            </div>
+            <input class="search-input" id="product-search" type="search" placeholder="Search featured...">
+        </div>
+        <div class="products-grid" id="products-container"></div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="overlay"></div>
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <div class="close-cart">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+        
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+        
+        <div class="cart-total">
+            Total: Rs. <span id="cart-total">0</span>
+        </div>
+        
+        <a class="checkout-btn" href="#order">Proceed to Checkout</a>
+        <a href="#products" class="continue-shopping">Continue Shopping</a>
+    </div>
+
+    <!-- Order Section -->
+    <section class="container" id="order">
+        <div class="section-title">
+            <h2>Order Form</h2>
+        </div>
+        <form id="order-form" class="order-form">
+            <div class="form-row">
+                <input type="text" id="customer-name" placeholder="Full Name" required>
+                <input type="tel" id="customer-phone" placeholder="Phone (e.g. 03XXXXXXXXX)" required>
+            </div>
+            <input type="email" id="customer-email" placeholder="Email" required>
+            <input type="text" id="customer-address" placeholder="Address" required>
+            <div class="form-row">
+                <input type="text" id="customer-city" placeholder="City" required>
+                <select id="payment-method" required>
+                    <option value="">Select Payment Method</option>
+                    <option value="cod">Cash on Delivery</option>
+                    <option value="jazzcash">JazzCash</option>
+                    <option value="easipaisa">Easypaisa</option>
+                    <option value="sadapay">SadaPay</option>
+                    <option value="nayapay">NayaPay</option>
+                    <option value="bank">Bank Transfer</option>
+                </select>
+            </div>
+            <textarea id="order-notes" rows="4" placeholder="Notes (optional)"></textarea>
+            <button type="submit" class="btn btn-primary">Place Order</button>
+            <div id="order-message" class="order-message">Thank you! Your order has been received.</div>
+        </form>
+    </section>
+
+    <!-- Payment Section -->
+    <section class="container" id="payment">
+        <div class="section-title">
+            <h2>Payment Methods</h2>
+        </div>
+        <div class="payment-grid">
+            <div class="payment-card">
+                <img src="payment/jazzcash.png" alt="JazzCash">
+                <h3>JazzCash</h3>
+            </div>
+            <div class="payment-card">
+                <img src="payment/easipaisa.png" alt="Easypaisa">
+                <h3>Easypaisa</h3>
+            </div>
+            <div class="payment-card">
+                <img src="payment/sadapay.png" alt="SadaPay">
+                <h3>SadaPay</h3>
+            </div>
+            <div class="payment-card">
+                <img src="payment/nayapay.png" alt="NayaPay">
+                <h3>NayaPay</h3>
+            </div>
+            <div class="payment-card">
+                <img src="payment/bank.jpg" alt="Bank Transfer">
+                <h3>Bank Transfer</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>PakBagStore</h3>
+                    <p>Your one-stop destination for quality school, college, university, laptop and travel bags.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home" data-route>Home</a></li>
+                        <li><a href="#products" data-route>Products</a></li>
+                        <li><a href="#categories" data-route>Categories</a></li>
+                        <li><a href="#payment" data-route>Payment</a></li>
+                        <li><a href="#about" data-route>About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">Track Your Order</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Lahore, Pakistan</li>
+                        <li><i class="fas fa-phone"></i> +923107540084</li>
+                        <li><i class="fas fa-envelope"></i> azambhai.edu.pk@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2025 PakBagStore. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Contact -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/923107540084" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i>
+            WhatsApp Us
+        </a>
+                    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
